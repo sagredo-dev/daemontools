@@ -2,7 +2,7 @@
 
 `daemontools` is a collection of tools by [D.J. Bernstein](http://cr.yp.to/daemontools.html) for managing UNIX services. It monitors `qmail` services and saves error messages to one or more logs.
 
-## Compiling on clang version 22.1.6
+## Compiling on `clang` version 22.1.6
 
 While compiling on `OpenBSD clang version 22.1.6` you'll get an error like this:
 
@@ -13,7 +13,7 @@ cc: error: linker command failed with exit code 1 (use -v to see invocation)
 *** Error 1 in /usr/local/src/daemontools/compile (Makefile:80 'chkshsgr')
 ```
 
-This is because OpenBSD doesn't provide `librt`, as the POSIX realtime functions are already inside the `libc`. To solve it is sufficient to delete `-lrt` from `src/conf-ld`
+This is because OpenBSD doesn't provide `librt`, as the POSIX realtime functions are already inside the `libc`. To solve it is sufficient to delete `-lrt` from `src/conf-ld`,
 which will be:
 
 ```
